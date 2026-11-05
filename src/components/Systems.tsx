@@ -134,7 +134,7 @@ function ModuleCard({ m, active, onOpen }: { m: Module; active: boolean; onOpen:
         </span>
       ) : (
         <span className="mod-metric mod-metric--none mono">
-          {m.status === "PRIVATE" ? "— RESULTS WITHHELD · 미발표 연구" : "— NO DATA YET"}
+          {m.status === "PRIVATE" ? "RESULTS WITHHELD · 비공개" : "NO DATA YET"}
           {m.statusNote ? <small>{m.statusNote}</small> : null}
         </span>
       )}
@@ -317,7 +317,7 @@ function TabBody({ m, tab }: { m: Module; tab: Tab }) {
         </ul>
       ) : (
         <p className="insp-empty mono">
-          {m.status === "PRIVATE" ? "결과 비공개 — 미발표 연구" : "아직 결과가 없습니다. 검증된 결과가 생기면 갱신합니다."}
+          {m.status === "PRIVATE" ? "비공개 과제라 결과는 싣지 않았습니다." : "아직 결과가 없습니다."}
         </p>
       );
     case "한계":

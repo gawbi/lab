@@ -19,7 +19,7 @@ export function Research() {
           <span className="sec-n">03</span>
           <h2 className="sec-title">
             Research Log
-            <small>실험 기록입니다. 모든 그래프와 수치에 데이터 출처를 붙였습니다. 실물 로봇 실험은 아직 없고, 실물 측정(REAL)은 자율주행 트랙 치수뿐입니다.</small>
+            <small>실험하면서 막혔던 것과 뚫은 것을 적었습니다. 숫자마다 시뮬레이션인지 실차인지 붙여 뒀습니다.</small>
           </h2>
           <dl className="src-legend">
             {SOURCES.map((s) => (
@@ -166,14 +166,13 @@ export function Research() {
               </figure>
             ))}
             <figure className="feed">
-              <div className="feed-screen feed-nosignal" aria-label="실물 실험 영상 없음">
+              <div className="feed-screen">
+                <img src={`${import.meta.env.BASE_URL}media/work/car-real.jpg`} alt="실제 트랙 위의 Raspberry Pi 5 자율주행 차량" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 <span className="feed-tag mono">
                   CH{videos.length + 1} · <SourceBadge src="REAL" />
                 </span>
-                <b className="mono">NO SIGNAL</b>
-                <small>실물 실험 영상은 아직 없습니다</small>
               </div>
-              <figcaption>상상부기 실물 · PlugBot 키트 · 실차 주행 후 추가</figcaption>
+              <figcaption>Raspberry Pi 5 실차 · 실제 트랙</figcaption>
             </figure>
           </div>
         </FadeUp>

@@ -1,7 +1,7 @@
 // Every number here comes from a repo README, notes file, or recorded data.
 // Status and source labels are part of the content, not decoration:
-//   status  — COMPLETED / IN PROGRESS / PLANNED / PRIVATE
-//   source  — SIM (simulation), ROLLOUT (recorded sim rollout), BENCH (measured on real compute),
+//   status , COMPLETED / IN PROGRESS / PLANNED / PRIVATE
+//   source , SIM (simulation), ROLLOUT (recorded sim rollout), BENCH (measured on real compute),
 //             DATASET (offline evaluation), REAL (measured on a physical robot; none yet)
 
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
@@ -12,9 +12,10 @@ export type Source = "SIM" | "ROLLOUT" | "BENCH" | "DATASET" | "REAL";
 export const identity = {
   handle: "GAWBI",
   name: "김광빈",
-  tagline: ["FROM SIGNAL", "TO AUTONOMY."],
-  intro: "신호 처리와 이상탐지에서 시작해, 지금은 로봇이 걷는 법을 강화학습으로 가르칩니다.",
-  focus: ["Robotics · Manipulation", "Perception", "Reinforcement Learning", "Simulation · Autonomy"],
+  tagline: ["AI 네이티브 인재가", "로봇으로 현장 문제를 풉니다."],
+  intro:
+    "안녕하세요, 김광빈입니다. 될 때까지 들이받는 박치기공룡입니다. 현대차 의왕연구소 지하주차장에서 전기차를 스스로 충전하는 로봇팔을 보고, 그 기술을 파도에 흔들리는 전기 선박으로 옮기고 있습니다. 사람이 붙어 있어야 하던 항구의 충전 작업을 로봇에게 맡기려는 겁니다. 그리고 Isaac Sim에서만 달리던 차를 실제 트랙에 세워, 가상에서 완주하던 모델이 현실에서 왜 벗어나는지 하나씩 좁혀 가고 있습니다.",
+  focus: ["AI 네이티브 개발", "매니퓰레이션 · 모방학습", "강화학습", "Sim-to-Real"],
   github: "https://github.com/gawbi",
   mainSite: "https://gawbi.github.io/",
 };
@@ -65,7 +66,7 @@ export const modules: Module[] = [
     media: {
       src: asset("media/bugi/reel.mp4"),
       poster: asset("media/bugi/reel-poster.jpg"),
-      label: "상상부기 로봇 만들기 Day 1 — 설계와 시뮬레이션 (시뮬레이션 합성 영상)",
+      label: "상상부기 로봇 만들기 Day 1, 설계와 시뮬레이션 (시뮬레이션 합성 영상)",
       credit: "상상부기 캐릭터 · 로고 · 캠퍼스 사진 © 한성대학교",
     },
     problem:
@@ -103,36 +104,37 @@ export const modules: Module[] = [
     title: "카메라 자율주행 Sim-to-Real",
     subtitle: "Isaac Sim 5.1 디지털 트윈 → Raspberry Pi 5 실차",
     status: "IN PROGRESS",
-    statusNote: "디지털 트윈 완료 · 학습 전",
+    statusNote: "실차 A/B/C 비교 완료, 반사 조건으로 재학습 중",
     featured: true,
-    metric: { value: "228", unit: "cm", label: "트랙 인쇄 영역 · 줄자 실측 · 도면 1 px = 1 mm", source: "REAL" },
-    tags: ["Isaac Sim 5.1", "Raspberry Pi 5", "Digital Twin"],
-    repo: { name: "track-digital-twin", href: "https://github.com/gawbi/track-digital-twin" },
-    media: { src: "", poster: asset("media/work/track.jpg"), label: "위에서 본 트랙 도면 (2.4 m × 2.4 m)" },
+    metric: { value: "10/10 → 0/4", label: "시뮬레이터 완주 → 실제 트랙 커브 통과", source: "REAL" },
+    tags: ["Isaac Sim 5.1", "Raspberry Pi 5", "ONNX", "CNN"],
+    repo: { name: "track-digital-twin", href: "https://github.com/gawbi/track-digital-twin/tree/feat/isaac-sim-rtx5070" },
+    media: { src: "", poster: asset("media/work/car-real.jpg"), label: "실제 트랙 위의 Raspberry Pi 5 차량" },
     problem:
-      "실습용 ‘田’자형 도시 맵 트랙을 시뮬레이터로 옮겨 카메라 자율주행을 학습하고, Raspberry Pi 5 실차로 옮기며 시뮬레이션과 실물의 간극을 재고 메운다.",
+      "시뮬레이터에서는 10번 다 완주한 주행 모델이 실제 트랙에 올리자 커브 4곳을 전부 벗어났습니다. 왜 가상에서 잘 달리는 모델이 실차에서는 못 달리는지, 하나씩 찾아서 메우고 있습니다.",
     arch: [
-      { label: "실물 트랙 매트", sub: "줄자 · 원근 보정 사진" },
-      { label: "디지털 트윈", sub: "텍스처 2.4 m · 좌표 JSON" },
-      { label: "Isaac Sim 5.1 학습", sub: "카메라 자율주행", planned: true },
-      { label: "Raspberry Pi 5 실차", sub: "AI CAR v14 · 스키드 스티어", planned: true },
-      { label: "간극 측정 · 보정", planned: true },
+      { label: "실측 트랙", sub: "줄자 · 원근 보정 사진" },
+      { label: "Isaac Sim 5.1 트윈", sub: "조명 · 반사 · 카메라 · 모터 무작위화" },
+      { label: "CNN 학습", sub: "합성 / 실제 / 합성 → 실제" },
+      { label: "ONNX 1MB", sub: "Pi에서 카메라 → 모터 50 Hz" },
+      { label: "Raspberry Pi 5 실차", sub: "촬영 → 모터 지연 34~38 ms" },
     ],
     experiments: [
-      "치수마다 [측정] · [사진] · [추정] 출처를 붙여 기록",
-      "트랙 사진을 블록 4개 중심 기준으로 원근 보정(2 mm/px)해 사진 치수 측정",
-      "노란선 픽셀에 원을 맞춰 모서리 반경 추정",
-      "생성한 도면을 보정 사진과 겹쳐 블록 · 도로 · 횡단보도 위치 확인",
+      "합성 데이터만(A), 실제 데이터만(B), 합성 후 실제로 미세조정(C) 세 모델을 같은 차로 비교",
+      "실제 데이터는 주행 세션 단위로 나눠 학습과 검증에 같은 세션이 섞이지 않게 함",
+      "카메라 높이 7cm, 기울기 23°, 렌즈 왜곡, 바퀴 간격을 실측해서 시뮬레이터에 반영",
+      "평가를 직선과 커브로 나누고, 학습 중 모델 선택 기준을 커브 오차로 변경",
     ],
     results: [
-      { text: "도로 중심선, 교차로 5곳, 횡단보도 8개, 노면 표시 9개, 소품 자리 20곳 좌표", source: "REAL" },
-      { text: "모서리 반경: 블록 104–107 mm, 순환로 바깥 322–333 mm (원 맞춤)", source: "REAL" },
-      { text: "차 폭 기준 좌우 여유: 바깥 순환로 5 cm, 가운데 도로 1.25–2.5 cm" },
+      { text: "실차가 벗어난 곳은 전부 조명이 매트에 비치는 모서리. 반사·밝기를 바꾸면 시뮬레이터에서도 5번 다 1m 안에서 이탈", source: "SIM" },
+      { text: "시뮬레이터 바퀴는 제자리 회전을 명령의 3~9%만 재현. 실측 회전 효율 0.43으로 스키드 조향 모델 교체", source: "REAL" },
+      { text: "세 모델 다 전체 조향 오차는 0.17 정도로 비슷한데, 커브에서는 꺾는 양이 사람(0.62)의 절반도 안 됨(0.23~0.31)", source: "REAL" },
+      { text: "B는 직선 20초·큰길 커브 40초 이탈 없음, C는 A가 못 돈 큰길 커브 통과", source: "REAL" },
+      { text: "실험 중 Pi가 84~86°C에서 네 번 꺼짐. 출발 전 온도·부하 확인, 전압·온도 1초 기록을 규칙으로", source: "REAL" },
     ],
     limits: [
-      "사진 치수 오차는 매트 안쪽 ±1–2 cm, 가장자리 ±2–4 cm입니다.",
-      "세로 전체 길이가 한 번 211 cm로 나와 정사각형 가정과 어긋납니다. 재측정이 필요합니다.",
-      "시뮬레이터 학습과 실차 주행은 아직 하지 않았습니다.",
+      "좁은 도로와 반사 구간은 아직 못 돕니다. 반사 조건을 넣은 데이터로 다시 학습하고 있습니다.",
+      "시험용 주행 세션은 마지막에 한 번만 쓰려고 아직 열지 않았습니다.",
     ],
   },
   {
@@ -220,8 +222,47 @@ export const modules: Module[] = [
     ],
   },
   {
-    id: "haegeum",
+    id: "welding",
     code: "MOD-05",
+    title: "숙련 용접공 위빙 자동화",
+    subtitle: "산학 과제 · 텔레오퍼레이션 + 모방학습 용접로봇",
+    status: "PRIVATE",
+    statusNote: "진행 중 · 비공개 산학 과제",
+    tags: ["Teleoperation", "Imitation Learning"],
+    repo: { private: true },
+    problem: "숙련 용접공의 손기술을 로봇이 배워 재현하게 하는 산학 과제입니다.",
+    arch: [{ label: "비공개" }],
+    experiments: ["산학 과제라 진행 내용은 공개하기 어렵습니다."],
+    results: [],
+    limits: ["기업과의 과제라 세부 내용과 데이터는 공개하지 않습니다."],
+  },
+  {
+    id: "egg",
+    code: "MOD-06",
+    title: "계란 선별 라인 파각 검출",
+    subtitle: "산학 과제 · 엣지 비전 품질검사",
+    status: "COMPLETED",
+    metric: { value: "9.6", unit: "%", label: "파각 Recall 95%에서 정상 오검출 (33소분류 기준 35.7%)", source: "DATASET" },
+    tags: ["YOLO11n", "Jetson", "ONNX", "FastAPI"],
+    repo: { name: "IDEAEYE", href: "https://github.com/gawbi/IDEAEYE" },
+    problem: "선별기 위를 지나가는 계란에서 금 간 것을 실시간으로 찾아 배출합니다.",
+    arch: [
+      { label: "카메라 2대 · 3시점" },
+      { label: "YOLO11n 계란 검출" },
+      { label: "크랙 전용 분류기" },
+      { label: "Jetson 엣지 추론" },
+      { label: "PLC 배출 · 모니터링 웹" },
+    ],
+    experiments: ["33개 소분류를 한 번에 분류하다가 크랙만 따로 보는 2클래스 분류기로 바꿈", "GPU 전처리로 판당 분류 시간 단축"],
+    results: [
+      { text: "파각 Recall 95%에서 정상 오검출 35.7% → 9.6%", source: "DATASET" },
+      { text: "계란당 추론 p50 1.9 ms", source: "BENCH" },
+    ],
+    limits: ["공개 데이터(AI Hub) 기준입니다. 현장 라인 데이터 적용은 다음 단계입니다."],
+  },
+  {
+    id: "haegeum",
+    code: "MOD-07",
     title: "UAV · UGV 센서 이상탐지",
     subtitle: "DAH 2026 해금팀 · ROS2 방어 모듈",
     status: "COMPLETED",
@@ -249,7 +290,7 @@ export const modules: Module[] = [
   },
   {
     id: "sac-ext",
-    code: "MOD-06",
+    code: "MOD-08",
     title: "SAC + EXT critic shaping",
     subtitle: "보상 기반 critic shaping 연구 인수인계",
     status: "PRIVATE",
@@ -269,7 +310,7 @@ export const modules: Module[] = [
   },
   {
     id: "hc-roberta",
-    code: "MOD-07",
+    code: "MOD-09",
     title: "이종 신호 융합 · 누수 감사",
     subtitle: "정형 피처 + 텍스트 임베딩 Cross-Attention",
     status: "COMPLETED",
@@ -279,12 +320,12 @@ export const modules: Module[] = [
     problem: "성격이 다른 두 신호(수치 피처, 텍스트)를 융합할 때 높은 F1이 어디서 오는가.",
     arch: [{ label: "정형 피처" }, { label: "텍스트 임베딩" }, { label: "Concat / Cross / Co-Attention" }, { label: "분류" }],
     experiments: ["비교 모델(Simple Concat, Cross-Attention)을 직접 구현해 팀 제안 모델과 대조", "단일 피처 · TF-IDF 기준선으로 누수 감사"],
-    results: [{ text: "TF-IDF만으로 F1 0.9744 — F1의 대부분이 데이터셋의 표층 단서에서 옴", source: "DATASET" }],
+    results: [{ text: "TF-IDF만으로 F1 0.9744, F1의 대부분이 데이터셋의 표층 단서에서 옴", source: "DATASET" }],
     limits: ["모델 간 차이(약 0.009)가 작아, 구조의 우위를 주장하지 않습니다."],
   },
   {
     id: "voice",
-    code: "MOD-08",
+    code: "MOD-10",
     title: "음성 딥페이크 탐지",
     subtitle: "멜 + 웨이블릿 2채널 ResNet-18 · 해커톤",
     status: "COMPLETED",
@@ -299,7 +340,7 @@ export const modules: Module[] = [
   },
   {
     id: "roadmap",
-    code: "MOD-09",
+    code: "MOD-11",
     title: "Robotics Roadmap",
     subtitle: "강의 지도 위의 공부 기록 사이트",
     status: "IN PROGRESS",
@@ -319,7 +360,7 @@ export const modules: Module[] = [
   },
   {
     id: "from-scratch",
-    code: "MOD-10",
+    code: "MOD-12",
     title: "Robotics from Scratch",
     subtitle: "2링크 팔 · FK · IK · 야코비안",
     status: "IN PROGRESS",
@@ -334,7 +375,7 @@ export const modules: Module[] = [
   },
   {
     id: "mendai",
-    code: "MOD-11",
+    code: "MOD-13",
     title: "운동화 손상 탐지 실험",
     subtitle: "분류기 DINO · 탐지기 DETR / YOLO · 팀",
     status: "COMPLETED",
@@ -449,7 +490,7 @@ export const research = {
     {
       id: "H-06",
       change: "PlugBot 세 전략을 실물 SO-101 + 흔들림 갑판 키트에서 반복",
-      predict: "측정 전 — 시뮬레이션의 전략 순서가 실물에서도 유지되는지 자체를 확인한다",
+      predict: "측정 전, 시뮬레이션의 전략 순서가 실물에서도 유지되는지 자체를 확인한다",
       measure: "삽입 성공률과 실패 원인 분포, 소켓 위치는 마커로 추정",
     },
   ],
@@ -467,7 +508,7 @@ export const research = {
       id: "F-02",
       system: "G1 보행",
       what: "feet_air_time을 끄자 발이 더 미끄러짐 (벌점 +32%)",
-      why: "원인 미확정 — 끈 보상은 로그가 0이 되어 발 들기를 직접 잴 수 없었음",
+      why: "원인 미확정, 끈 보상은 로그가 0이 되어 발 들기를 직접 잴 수 없었음",
       fix: "seed 3개 반복으로 차이가 잡음인지 확인 예정",
       state: "OPEN",
       source: "SIM" as Source,
@@ -476,7 +517,7 @@ export const research = {
       id: "F-03",
       system: "이종 신호 융합",
       what: "F1 0.9832가 나왔지만 모델 덕분이 아니었음",
-      why: "TF-IDF만으로 0.9744 — 데이터셋의 표층 단서",
+      why: "TF-IDF만으로 0.9744, 데이터셋의 표층 단서",
       fix: "누수 감사 결과를 README에 명시하고 우위 주장을 하지 않음",
       state: "DOCUMENTED",
       source: "DATASET" as Source,
@@ -544,8 +585,19 @@ export const systemLog: { cmd: string; lines: LogLine[] }[] = [
   {
     cmd: "whoami",
     lines: [
-      { t: "", text: "김광빈 (gawbi) — robotics & AI engineering student" },
-      { t: "", text: "신호 처리 → 이상탐지 → 로보틱스. Robot Learning · Manipulation 직무를 준비하고 있습니다." },
+      { t: "", text: "김광빈 (gawbi), robotics & AI engineering student" },
+      { t: "", text: "AI 네이티브 로보틱스 엔지니어. 로봇으로 현장의 문제를 풉니다. Robot Learning · Manipulation 직무를 준비하고 있습니다." },
+    ],
+  },
+  {
+    cmd: "cat about.md",
+    lines: [
+      { t: "", text: "새벽 4시 50분에 일어나 골프장 일을 마치고 바로 학교로 갔습니다. 주 69시간 일하면서 24학점을 들었고 평점 4.18을 받았습니다." },
+      { t: "", text: "시간이 모자라서 Claude로 일정 관리 앱을 직접 만들어 할 일을 시간 단위로 쪼개 기록했습니다." },
+      { t: "", text: "그때는 계속 달리는 방법밖에 몰랐는데, 그 방식은 저한테 맞지 않았습니다. 넘어져도 다시 일어나는 법을 배웠고 그래서 더 단단해졌습니다." },
+      { t: "", text: "저는 될 때까지 들이받는 박치기공룡입니다. 안 풀리면 밥도 안 먹고 붙어 있습니다." },
+      { t: "", text: "잘 풀릴 때 꼭 한 번 크게 삐끗한다는 걸 알아서, 점수가 잘 나오면 기준선부터 다시 봅니다. 불리할 때는 끝까지 따라붙습니다." },
+      { t: "", text: "AI는 손에 익은 도구입니다. 코딩 에이전트와 하루에 실험 커밋을 십수 개씩 쌓고, 그래서 AI가 낸 숫자일수록 먼저 의심합니다." },
     ],
   },
   {
@@ -553,7 +605,8 @@ export const systemLog: { cmd: string; lines: LogLine[] }[] = [
     lines: [
       { t: "", tag: "RUNNING", text: "상상부기 이족보행 로봇", dim: "부품 견적 확정 · 시뮬레이션 학습 계획이 다음 · MOD-01" },
       { t: "", tag: "RUNNING", text: "PlugBot 선박 충전 로봇팔", dim: "시뮬레이션 실험 완료 · 실물 SO-101 키트 측정 전 · MOD-04" },
-      { t: "", tag: "RUNNING", text: "카메라 자율주행 Sim-to-Real", dim: "디지털 트윈 완료 · Isaac Sim 학습이 다음 · MOD-02" },
+      { t: "", tag: "RUNNING", text: "카메라 자율주행 Sim-to-Real", dim: "실차 A/B/C 비교 끝, 반사 조건으로 재학습 중, MOD-02" },
+      { t: "", tag: "PRIVATE", text: "숙련 용접공 위빙 자동화 (산학 과제)", dim: "비공개" },
       { t: "", tag: "PRIVATE", text: "SAC + EXT critic shaping 인수인계", dim: "원본 결과 재집계 · 교재 작성" },
       { t: "", tag: "RUNNING", text: "robotics-roadmap", dim: "강의 71개 요약 영상 공개" },
       { t: "", tag: "RUNNING", text: "robotics-from-scratch", dim: "좌표계 · FK 개념 정리 완료 · 구현 전" },

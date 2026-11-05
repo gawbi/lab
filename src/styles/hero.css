@@ -130,11 +130,11 @@
 }
 
 .hx-title {
-  font-size: clamp(46px, 7.2vw, 112px);
-  line-height: 0.96;
-  letter-spacing: -0.05em;
+  font-size: clamp(36px, 4.9vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
   font-weight: 800;
-  max-width: 9.5ch;
+  max-width: 15ch;
 }
 
 .hx-title em {
@@ -144,8 +144,8 @@
 
 .hx-intro {
   margin-top: clamp(18px, 2.6vh, 28px);
-  max-width: 30ch;
-  font-size: clamp(16px, 1.35vw, 19px);
+  max-width: 44ch;
+  font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.65;
   color: var(--text-2);
 }

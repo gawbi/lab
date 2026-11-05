@@ -102,7 +102,7 @@ export function Hero() {
 
           <h1 className="hx-title">
             <span className="sr-only">
-              {identity.handle} {identity.name} —{" "}
+              {identity.handle} {identity.name},{" "}
             </span>
             <RevealLines immediate delay={0.15} stagger={0.1} lines={[identity.tagline[0], <em>{identity.tagline[1]}</em>]} />
           </h1>

@@ -58,7 +58,7 @@ export function SystemLog() {
           <span className="sec-n">04</span>
           <h2 className="sec-title">
             System Log
-            <small>사용하는 기술, 진행 중인 연구, 기술적 의사결정과 배운 점. 결정 기록은 상상부기 팀 문서와 G1 실험 노트에서 가져왔습니다.</small>
+            <small>저는 어떤 사람인지, 지금 뭘 하고 있는지, 어떤 결정을 왜 했는지 적었습니다.</small>
           </h2>
           <div className="sec-meta">
             SESSION gawbi@lab
@@ -124,7 +124,7 @@ export function SystemLog() {
 
       <footer className="foot container mono">
         <span>
-          {identity.handle} // LAB — {identity.tagline.join(" ")}
+          {identity.handle} // LAB  {identity.tagline.join(" ")}
         </span>
         <span>© 2026 {identity.name} · 상상부기 캐릭터 · 로고 · 캠퍼스 사진 © 한성대학교 · 로봇 모델 Open Duck Mini v2 (Apache-2.0)</span>
       </footer>
@@ -143,7 +143,7 @@ function Line({ l }: { l: LogLine }) {
       ) : null}
       <span className="term-text">
         {l.text}
-        {l.dim ? <span className="term-dim"> — {l.dim}</span> : null}
+        {l.dim ? <span className="term-dim">  {l.dim}</span> : null}
       </span>
     </div>
   );
