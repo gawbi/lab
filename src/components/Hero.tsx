@@ -113,7 +113,10 @@ export function Hero() {
             ))}
           </motion.div>
 
-          <motion.div className="hx-fields" {...enter(0.55)} aria-label="다룬 현장">
+          <motion.p className="hx-fields-cap" {...enter(0.5)}>
+            로봇으로 아래 문제를 해결합니다
+          </motion.p>
+          <motion.div className="hx-fields" {...enter(0.55)} aria-label="로봇으로 해결하는 문제">
             {identity.fields.map((f, i) => {
               const n = <span className="hx-field-n mono">{String(i + 1).padStart(2, "0")}</span>;
               const label = f.label.replace(" (비공개)", "");
