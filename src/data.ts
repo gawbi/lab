@@ -21,7 +21,6 @@ export const identity = {
     { label: "선박 충전 로봇", href: "#mod-plugbot" },
     { label: "건설 용접 로봇 (비공개)" },
     { label: "자율주행 로봇카", href: "#mod-sim2real" },
-    { label: "계란 선별 로봇", href: "#mod-egg" },
     { label: "2족보행 휴머노이드", href: "#mod-bugi" },
   ] as { label: string; href?: string }[],
   github: "https://github.com/gawbi",
