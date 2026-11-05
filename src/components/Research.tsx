@@ -19,7 +19,7 @@ export function Research() {
           <span className="sec-n">03</span>
           <h2 className="sec-title">
             Research Log
-            <small>실험하며 막혔던 지점과 그것을 뚫어낸 과정을 기록했습니다. 모든 숫자에는 시뮬레이션 결과인지 실차 결과인지 표시해 두었습니다.</small>
+            <small>'로컬 미니멈(Local Minimum)에 빠진 건 아닌지', '보상 해킹(Reward Hacking)이 발생한 건 아닌지' AI의 결과물을 누구보다 날카롭게 의심합니다. 실험하며 막혔던 지점과 그것을 뚫어낸 과정을 기록했습니다. 모든 숫자에는 시뮬레이션 결과인지 실차 결과인지 표시해 두었습니다.</small>
           </h2>
           <dl className="src-legend">
             {SOURCES.map((s) => (

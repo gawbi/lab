@@ -58,7 +58,7 @@ export function SystemLog() {
           <span className="sec-n">04</span>
           <h2 className="sec-title">
             System Log
-            <small>제가 어떤 사람인지, 지금 무엇에 매달리고 있는지, 그리고 어떤 결정을 왜 내렸는지 기록했습니다.</small>
+            <small>안 풀리는 문제 앞에서는 밥 먹는 것도 잊고, 안 되면 될 때까지 들이받는 박치기공룡입니다. 제가 어떤 사람인지, 지금 무엇에 매달리고 있는지, 그리고 어떤 결정을 왜 내렸는지 기록했습니다.</small>
           </h2>
           <div className="sec-meta">
             SESSION gawbi@lab
