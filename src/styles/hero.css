@@ -172,6 +172,48 @@
   padding-top: 2px;
 }
 
+.hx-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(16px, 2.4vh, 24px);
+  max-width: 44ch;
+}
+
+.hx-field {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--lime-rgb), 0.35);
+  background: rgba(var(--lime-rgb), 0.06);
+  font-size: 13.5px;
+  color: var(--text);
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.hx-field:active {
+  transform: scale(0.97);
+}
+
+.hx-field[data-off] {
+  border-style: dashed;
+  border-color: var(--line-2);
+  background: transparent;
+  color: var(--text-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.hx-field:hover {
+    background: rgba(var(--lime-rgb), 0.14);
+    border-color: rgba(var(--lime-rgb), 0.6);
+  }
+}
+
 .hx-cta {
   display: flex;
   flex-wrap: wrap;

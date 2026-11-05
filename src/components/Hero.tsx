@@ -111,14 +111,19 @@ export function Hero() {
             {identity.intro}
           </motion.p>
 
-          <motion.ul className="hx-focus" {...enter(0.55)} aria-label="관심 분야">
-            {identity.focus.map((f, i) => (
-              <li key={f}>
-                <span className="mono">0{i + 1}</span>
-                {f}
-              </li>
-            ))}
-          </motion.ul>
+          <motion.div className="hx-fields" {...enter(0.55)} aria-label="다룬 현장">
+            {identity.fields.map((f) =>
+              f.href ? (
+                <a key={f.label} href={f.href} className="hx-field">
+                  {f.label}
+                </a>
+              ) : (
+                <span key={f.label} className="hx-field" data-off>
+                  {f.label}
+                </span>
+              ),
+            )}
+          </motion.div>
 
           <motion.div className="hx-cta" {...enter(0.65)}>
             <button className="btn btn--lime" onClick={() => scrollToId("systems")}>

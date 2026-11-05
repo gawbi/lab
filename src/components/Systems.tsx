@@ -34,8 +34,22 @@ export function Systems() {
   const count = (s: Status) => modules.filter((m) => m.status === s).length;
 
   const close = useCallback(() => {
+    if (location.hash.startsWith("#mod-")) history.replaceState(null, "", location.pathname + location.search);
     setOpenId(null);
     opener.current?.focus();
+  }, []);
+
+  // deep links like #mod-plugbot open that module's inspector (used by the hero and the GitHub profile)
+  useEffect(() => {
+    const open = () => {
+      const id = location.hash.startsWith("#mod-") ? location.hash.slice(5) : "";
+      if (!modules.some((m) => m.id === id)) return;
+      document.getElementById("systems")?.scrollIntoView();
+      setOpenId(id);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
   }, []);
 
   return (

@@ -16,6 +16,14 @@ export const identity = {
   intro:
     "안녕하세요, 김광빈입니다. 될 때까지 들이받는 박치기공룡입니다. 현대차 의왕연구소 지하주차장에서 전기차를 스스로 충전하는 로봇팔을 보고, 그 기술을 파도에 흔들리는 전기 선박으로 옮기고 있습니다. 사람이 붙어 있어야 하던 항구의 충전 작업을 로봇에게 맡기려는 겁니다. 그리고 Isaac Sim에서만 달리던 차를 실제 트랙에 세워, 가상에서 완주하던 모델이 현실에서 왜 벗어나는지 하나씩 좁혀 가고 있습니다.",
   focus: ["AI 네이티브 개발", "매니퓰레이션 · 모방학습", "강화학습", "Sim-to-Real"],
+  fields: [
+    { label: "해양 충전", href: "#mod-plugbot" },
+    { label: "건설 용접 (비공개)" },
+    { label: "자율주행", href: "#mod-sim2real" },
+    { label: "식품 선별", href: "#mod-egg" },
+    { label: "국방", href: "#mod-haegeum" },
+    { label: "교육 홍보", href: "#mod-bugi" },
+  ] as { label: string; href?: string }[],
   github: "https://github.com/gawbi",
   mainSite: "https://gawbi.github.io/",
 };
