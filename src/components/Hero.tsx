@@ -114,17 +114,22 @@ export function Hero() {
           </motion.div>
 
           <motion.div className="hx-fields" {...enter(0.55)} aria-label="다룬 현장">
-            {identity.fields.map((f) =>
-              f.href ? (
+            {identity.fields.map((f, i) => {
+              const n = <span className="hx-field-n mono">{String(i + 1).padStart(2, "0")}</span>;
+              const label = f.label.replace(" (비공개)", "");
+              return f.href ? (
                 <a key={f.label} href={f.href} className="hx-field">
-                  {f.label}
+                  {n}
+                  {label}
                 </a>
               ) : (
                 <span key={f.label} className="hx-field" data-off>
-                  {f.label}
+                  {n}
+                  {label}
+                  <span className="hx-field-lock mono">비공개</span>
                 </span>
-              ),
-            )}
+              );
+            })}
           </motion.div>
 
           <motion.div className="hx-cta" {...enter(0.65)}>
