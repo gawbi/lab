@@ -144,10 +144,18 @@
 
 .hx-intro {
   margin-top: clamp(18px, 2.6vh, 28px);
-  max-width: 44ch;
-  font-size: clamp(15px, 1.15vw, 17px);
-  line-height: 1.65;
+  max-width: 56ch;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.6;
   color: var(--text-2);
+}
+
+.hx-intro p + p {
+  margin-top: 0.7em;
+}
+
+.hx-intro p:first-child {
+  color: var(--text);
 }
 
 .hx-focus {

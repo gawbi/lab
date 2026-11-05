@@ -58,7 +58,7 @@ export function SystemLog() {
           <span className="sec-n">04</span>
           <h2 className="sec-title">
             System Log
-            <small>저는 어떤 사람인지, 지금 뭘 하고 있는지, 어떤 결정을 왜 했는지 적었습니다.</small>
+            <small>제가 어떤 사람인지, 지금 무엇에 매달리고 있는지, 그리고 어떤 결정을 왜 내렸는지 기록했습니다.</small>
           </h2>
           <div className="sec-meta">
             SESSION gawbi@lab
@@ -109,7 +109,7 @@ export function SystemLog() {
           <div>
             <span className="label">Contact</span>
             <h3>코드와 실험 기록은 GitHub에 있습니다.</h3>
-            <p>Robot Learning · Manipulation 직무를 준비하고 있습니다. 연락은 GitHub 프로필로 부탁드립니다.</p>
+            <p>Robot Learning과 Manipulation 직무를 준비하고 있습니다. 연락은 GitHub 프로필로 부탁드립니다.</p>
           </div>
           <div className="contact-links">
             <a className="btn btn--lime" href={identity.github} target="_blank" rel="noreferrer">

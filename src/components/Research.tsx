@@ -19,7 +19,7 @@ export function Research() {
           <span className="sec-n">03</span>
           <h2 className="sec-title">
             Research Log
-            <small>실험하면서 막혔던 것과 뚫은 것을 적었습니다. 숫자마다 시뮬레이션인지 실차인지 붙여 뒀습니다.</small>
+            <small>실험하며 막혔던 지점과 그것을 뚫어낸 과정을 기록했습니다. 모든 숫자에는 시뮬레이션 결과인지 실차 결과인지 표시해 두었습니다.</small>
           </h2>
           <dl className="src-legend">
             {SOURCES.map((s) => (

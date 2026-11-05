@@ -59,7 +59,7 @@ export function Systems() {
           <span className="sec-n">02</span>
           <h2 className="sec-title">
             Systems
-            <small>프로젝트를 시스템 모듈로 배치했습니다. 모듈을 열면 문제 정의 · 아키텍처 · 실험 · 결과 · 한계와 저장소가 나옵니다.</small>
+            <small>지금까지 부딪혀 온 프로젝트를 모듈로 정리했습니다. 모듈을 열면 문제 정의와 구조, 실험, 결과, 남은 한계, 저장소까지 확인하실 수 있습니다.</small>
           </h2>
           <div className="sec-meta">
             {modules.length} MODULES

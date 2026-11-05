@@ -107,9 +107,11 @@ export function Hero() {
             <RevealLines immediate delay={0.15} stagger={0.1} lines={[identity.tagline[0], <em>{identity.tagline[1]}</em>]} />
           </h1>
 
-          <motion.p className="hx-intro" {...enter(0.45)}>
-            {identity.intro}
-          </motion.p>
+          <motion.div className="hx-intro" {...enter(0.45)}>
+            {identity.intro.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </motion.div>
 
           <motion.div className="hx-fields" {...enter(0.55)} aria-label="다룬 현장">
             {identity.fields.map((f) =>
