@@ -312,7 +312,7 @@ export const modules: Module[] = [
     subtitle: "FANUC M-20iD/25 · Isaac Sim 6.2 · 인턴 과제",
     status: "COMPLETED",
     statusNote: "시뮬레이션까지, 실물 검증은 하지 않음",
-    metric: { value: "214/214", label: "상자 9단(54개)을 비운 시뮬레이션의 집기 성공 횟수와 시도 횟수. 3단 71/71, 6단 142/142", source: "SIM" },
+    metric: { value: "214/214", label: "상자마다 로터 4개를 넣고 9단(54개)을 비운 시뮬레이션의 집기 성공 횟수와 시도 횟수. 3단 71/71, 6단 142/142", source: "SIM" },
     tags: ["Isaac Sim 6.2", "FANUC", "6D 자세 추정", "numpy IK"],
     repo: { name: "rotor-bin-picking", href: "https://github.com/gawbi/rotor-bin-picking" },
     problem:
@@ -330,7 +330,7 @@ export const modules: Module[] = [
       "팔의 움직임은 numpy만 쓴 역기구학으로 미리 풀어, 움직이기 전에 닿는지 확인",
     ],
     results: [
-      { text: "집기 시도 71번, 142번, 214번이 모두 성공(넣은 로터는 72, 144, 216개여서 한두 개는 집지 않은 채 남음)", source: "SIM" },
+      { text: "상자마다 로터 4개를 넣은 실행에서 집기 시도 71번, 142번, 214번이 모두 성공(넣은 로터는 72, 144, 216개여서 한두 개는 집지 않은 채 남음)", source: "SIM" },
       { text: "걸린 시간은 3단 9분 38초, 6단 20분 35초, 9단 32분 12초", source: "SIM" },
       { text: "시간 모델로 센 6단 팔레트 하나: 처음 공정 15.7시간, 고른 공정 8.2시간" },
     ],
