@@ -103,6 +103,7 @@ export const modules: Module[] = [
     limits: [
       "실물 시험은 배 위에 올린 모형 흔들림 갑판에서 했고 실제 선박 소켓이 아닙니다.",
       "조건마다 20~27번이라 성공률의 아래쪽 한계를 보여 줄 뿐입니다. 판정은 제가 했고 눈가림은 없었습니다.",
+      "흔들림 갑판의 구동 상태를 실행마다 저장하지 않았습니다. 녹화 화면으로 갑판 움직임이 확인되는 것은 사람 시범 정책의 흔들림 27번 중 18번, 트윈 정책은 기록이 남은 13번 중 1번입니다.",
       "트윈 정책 40번 가운데 14번은 다른 노트북에서 잰 것이라 저장소에는 합계만 있습니다.",
       "소켓 움직임 예측은 MuJoCo에서만 효과를 봤고 Isaac Sim 물리에서는 재현되지 않았습니다. 실물 정책에는 붙이지 않았습니다.",
       "선박 운동은 실제 RAO가 아닌 근사이고, 1:10 축척(Froude 상사)은 가정입니다.",
@@ -241,7 +242,7 @@ export const modules: Module[] = [
     subtitle: "규칙 문서를 찾아 읽고 약통을 옮기는 돌봄 로봇팔 · 해커톤 우수상",
     status: "COMPLETED",
     statusNote: "계획 단계까지 측정, 실물 성공률은 재지 못함",
-    metric: { value: "58/60", label: "지시문 20개를 세 번 풀어 맞힌 계획 수. 잘못 옮기려 한 계획 8건은 모두 코드 검증에서 걸림", source: "DATASET" },
+    metric: { value: "58/60", label: "지시문 20개를 세 번 풀어 맞힌 계획 수. 틀린 2건은 코드 검증에서 걸림", source: "DATASET" },
     tags: ["Qwen", "AutoRAG", "reBot", "CI"],
     repo: { name: "qwen-robot", href: "https://github.com/gawbi/qwen-robot" },
     problem:
@@ -260,7 +261,7 @@ export const modules: Module[] = [
     ],
     results: [
       { text: "AutoRAG가 찾은 것만 넣은 Qwen은 58/60, 문서 전체를 넣으면 54/60, 문서 없이는 5/20", source: "DATASET" },
-      { text: "약통을 잘못 옮기려 한 계획 8건은 모두 코드 검증에서 걸려 움직이지 않음", source: "DATASET" },
+      { text: "약통을 잘못 옮기려 한 계획 8건(이 방식 2건, 문서 전체 방식 6건)은 모두 코드 검증에서 걸려 움직이지 않음", source: "DATASET" },
       { text: "모델이 도구로 직접 찾아 읽는 방식과 견주면 시간은 7.5배(42.5초와 5.7초), 입력 토큰은 7.3배 차이", source: "DATASET" },
       { text: "행사장에서 실물 팔이 약통을 집어 바구니에 넣는 시연(Build with Qwen: AutoRAG Hackathon 아이디어 트랙 우수상)" },
     ],
