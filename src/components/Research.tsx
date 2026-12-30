@@ -36,7 +36,7 @@ export function Research() {
         {/* R-01 telemetry */}
         <FadeUp className="rpanel frame marks">
           <div className="frame-head">
-            <span>R-01 · {rollout.title}</span>
+            <span>R-01 {rollout.title}</span>
             <SourceBadge src="ROLLOUT" />
           </div>
           <div className="rpanel-body">
@@ -48,7 +48,7 @@ export function Research() {
         {/* R-02 plugbot */}
         <FadeUp className="rpanel frame marks">
           <div className="frame-head">
-            <span>R-02 · {plugbot.title}</span>
+            <span>R-02 {plugbot.title}</span>
             <SourceBadge src="SIM" />
           </div>
           <div className="rpanel-body">
@@ -62,17 +62,17 @@ export function Research() {
           {/* R-03 ablation */}
           <FadeUp className="rpanel frame">
             <div className="frame-head">
-              <span>R-03 · {ablation.title}</span>
+              <span>R-03 {ablation.title}</span>
               <SourceBadge src="SIM" />
             </div>
             <div className="rpanel-body">
               <p className="rsetup mono">{ablation.setup}</p>
               <div className="abl-legend mono">
                 <span>
-                  <i className="dot dot-a" /> 실험 0 · 기본
+                  <i className="dot dot-a" /> 실험 0, 기본
                 </span>
                 <span>
-                  <i className="dot dot-b" /> 실험 1 · feet_air_time = 0
+                  <i className="dot dot-b" /> 실험 1, feet_air_time = 0
                 </span>
               </div>
               <div className="abl">
@@ -133,7 +133,7 @@ export function Research() {
           {/* R-04 learning curves */}
           <FadeUp className="rpanel frame" delay={0.08}>
             <div className="frame-head">
-              <span>R-04 · {curves.title}</span>
+              <span>R-04 {curves.title}</span>
               <SourceBadge src="SIM" />
             </div>
             <div className="rpanel-body">
@@ -149,7 +149,7 @@ export function Research() {
         {/* R-05 feeds */}
         <FadeUp className="rpanel frame">
           <div className="frame-head">
-            <span>R-05 · 실험 영상 피드</span>
+            <span>R-05 실험 영상 피드</span>
             <span className="mono">{videos.length + 1} CHANNELS</span>
           </div>
           <div className="rpanel-body feeds">
@@ -172,7 +172,7 @@ export function Research() {
                   CH{videos.length + 1} · <SourceBadge src="REAL" />
                 </span>
               </div>
-              <figcaption>Raspberry Pi 5 실차 · 실제 트랙</figcaption>
+              <figcaption>Raspberry Pi 5 실차, 실제 트랙</figcaption>
             </figure>
           </div>
         </FadeUp>
@@ -181,7 +181,7 @@ export function Research() {
           {/* R-06 hypotheses */}
           <FadeUp className="rpanel frame">
             <div className="frame-head">
-              <span>R-06 · 다음 실험 가설</span>
+              <span>R-06 다음 실험 가설</span>
               <span className="mono">예측 → 하나만 바꾸기 → 기록</span>
             </div>
             <ol className="hyp rpanel-body">
@@ -208,7 +208,7 @@ export function Research() {
           {/* R-07 failure log */}
           <FadeUp className="rpanel frame" delay={0.08}>
             <div className="frame-head">
-              <span>R-07 · 실패 기록</span>
+              <span>R-07 실패 기록</span>
               <span className="mono">{failures.length} ENTRIES</span>
             </div>
             <ol className="fail rpanel-body">

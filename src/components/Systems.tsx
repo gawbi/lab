@@ -148,7 +148,7 @@ function ModuleCard({ m, active, onOpen }: { m: Module; active: boolean; onOpen:
         </span>
       ) : (
         <span className="mod-metric mod-metric--none mono">
-          {m.status === "PRIVATE" ? "RESULTS WITHHELD · 비공개" : "NO DATA YET"}
+          {m.status === "PRIVATE" ? "RESULTS WITHHELD, 비공개" : "NO DATA YET"}
           {m.statusNote ? <small>{m.statusNote}</small> : null}
         </span>
       )}
@@ -256,7 +256,7 @@ function Inspector({ m, onClose }: { m: Module | null; onClose: () => void }) {
                   )}
                   <figcaption className="mono">
                     {m.media.label}
-                    {m.media.credit ? <b> · {m.media.credit}</b> : null}
+                    {m.media.credit ? <b>, {m.media.credit}</b> : null}
                   </figcaption>
                 </figure>
               ) : null}
@@ -289,7 +289,7 @@ function Inspector({ m, onClose }: { m: Module | null; onClose: () => void }) {
                 </a>
               ) : (
                 <span className="insp-private mono">
-                  <Lock /> {m.status === "PLANNED" ? "저장소 없음 · 계획 단계" : "비공개 저장소"}
+                  <Lock /> {m.status === "PLANNED" ? "저장소 없음, 계획 단계" : "비공개 저장소"}
                 </span>
               )}
               {m.live ? (

@@ -116,7 +116,7 @@ export function PlugbotChart() {
       </div>
 
       <div className="pb-detail">
-        <span className="label">Hs 6 cm · 삽입 접촉력 p95 (N)</span>
+        <span className="label">Hs 6 cm, 삽입 접촉력 p95 (N)</span>
         <motion.div className="pb-force" {...inViewOnce}>
           {pb.force6.map((f, i) => (
             <div className="pb-force-row" key={f.key}>
@@ -143,7 +143,7 @@ export function PlugbotChart() {
         </motion.div>
         <p className="pb-cap">막대 = 사분위 범위, 세로선 = 중앙값</p>
 
-        <span className="label pb-gap">Hs 6 cm · 30회 결과</span>
+        <span className="label pb-gap">Hs 6 cm, 30회 결과</span>
         <motion.div className="pb-outcomes" {...inViewOnce}>
           {pb.force6.map((f, i) => {
             const failed = f.fails.hull + f.fails.rim + f.fails.timeout;

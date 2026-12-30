@@ -19,9 +19,9 @@ export function SourceBadge({ src }: { src: Source }) {
 }
 
 export const SOURCE_HELP: Record<Source, string> = {
-  SIM: "시뮬레이션에서 학습 · 측정",
+  SIM: "시뮬레이션에서 학습하고 측정",
   ROLLOUT: "시뮬레이션 롤아웃을 기록한 원자료",
   BENCH: "실제 컴퓨터에서 잰 성능",
-  DATASET: "공개 · 오프라인 데이터셋 평가",
-  REAL: "실물 측정 · 실차 주행",
+  DATASET: "공개 데이터셋, 오프라인 평가",
+  REAL: "실물 측정, 실차 주행",
 };

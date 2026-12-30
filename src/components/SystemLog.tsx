@@ -126,7 +126,7 @@ export function SystemLog() {
         <span>
           {identity.handle} // LAB  {identity.tagline.join(" ")}
         </span>
-        <span>© 2026 {identity.name} · 상상부기 캐릭터 · 로고 · 캠퍼스 사진 © 한성대학교 · 로봇 모델 Open Duck Mini v2 (Apache-2.0)</span>
+        <span>© 2026 {identity.name}. 상상부기 캐릭터, 로고, 캠퍼스 사진 © 한성대학교. 로봇 모델 Open Duck Mini v2 (Apache-2.0)</span>
       </footer>
     </section>
   );

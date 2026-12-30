@@ -73,7 +73,7 @@ export function ThresholdViz() {
 export function ThresholdLabels() {
   return (
     <div className="viz-labels">
-      <span className="viz-tag">VAE 재구성 오차 · UAV</span>
+      <span className="viz-tag">VAE 재구성 오차, UAV</span>
       <span className="viz-tag viz-tag-hot" style={{ left: `${(attacks[0].x0 / W) * 100}%`, top: "4%" }}>
         ATTACK
       </span>
