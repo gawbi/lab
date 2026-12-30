@@ -98,7 +98,7 @@ export const modules: Module[] = [
       { text: "Wilson 95% 하한은 92%와 87%. 두 정책의 차이는 Fisher 정확 검정 p = 0.46이라 이 횟수로는 가리지 못함", source: "REAL" },
       { text: "트윈 모델은 처음에 늘 소켓 오른쪽 아래 약 5 mm에 박혔고, 어긋난 가상 카메라를 맞춘 뒤 꽂음", source: "REAL" },
       { text: "MuJoCo 파고 6 cm, 같은 파도 100번: 예측 88%, 따라가기 46%, 정지 25%", source: "SIM" },
-      { text: "MuJoCo 파고 8 cm 30회: 예측 80%, 따라가기 6.7%, 정지 10%", source: "SIM" },
+      { text: "MuJoCo 파고 8 cm, 같은 파도 100번: 예측 60%, 따라가기 24%, 정지 12%", source: "SIM" },
     ],
     limits: [
       "실물 시험은 배 위에 올린 모형 흔들림 갑판에서 했고 실제 선박 소켓이 아닙니다.",
